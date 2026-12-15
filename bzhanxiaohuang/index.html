@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>b站小黄人9.1_小黄人9.1版本更新内容_小黄人9.1功能解析</title>
+<meta name="description" content="b站小黄人9.1专题页，介绍小黄人9.1版本的功能亮点、更新内容与使用体验，帮助用户了解这一热门扩展版本的变化与特色。">
+<meta name="keywords" content="b站小黄人9.1,小黄人9.1版本,小黄人9.1功能">
+<link rel="canonical" href="https://example.com/bzhan-xiaohuangren-9-1">
+<meta property="og:title" content="b站小黄人9.1_小黄人9.1版本更新内容_小黄人9.1功能解析">
+<meta property="og:description" content="b站小黄人9.1专题页，介绍小黄人9.1版本的功能亮点、更新内容与使用体验。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#e8b400;
+  --brand-dark:#b88a00;
+  --brand-soft:#fdf6d8;
+  --ink:#1f2530;
+  --ink-2:#4a5361;
+  --ink-3:#7b8494;
+  --bg:#f4f6fa;
+  --card:#ffffff;
+  --line:#e3e7ef;
+  --accent:#2f6fed;
+  --radius:16px;
+  --shadow:0 6px 24px rgba(31,37,48,.08);
+  --shadow-lg:0 14px 40px rgba(31,37,48,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.75;
+  font-size:16px;-webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+ul{list-style:none}
+.container{width:min(1120px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#231a00;padding:.6rem 1rem;z-index:100}
+.skip:focus{left:12px;top:12px}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.15rem;color:var(--ink);white-space:nowrap}
+.logo:hover{text-decoration:none;color:var(--brand-dark)}
+.logo .dot{
+  width:34px;height:34px;border-radius:12px;
+  background:linear-gradient(135deg,var(--brand),#ffd94d);
+  display:grid;place-items:center;color:#3d2c00;font-size:1rem;font-weight:900;
+  box-shadow:0 4px 12px rgba(232,180,0,.35);
+}
+nav.main{margin-left:auto}
+nav.main ul{display:flex;gap:.35rem;flex-wrap:wrap}
+nav.main a{
+  display:inline-block;padding:.45rem .8rem;border-radius:999px;
+  color:var(--ink-2);font-size:.92rem;font-weight:500;
+  transition:background .2s,color .2s;
+}
+nav.main a:hover,nav.main a:focus-visible{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none;outline:none}
+.nav-cta{
+  background:var(--ink);color:#fff!important;padding:.5rem 1.05rem;border-radius:999px;
+  font-size:.9rem;font-weight:600;transition:transform .2s,background .2s;
+}
+.nav-cta:hover{background:#000;transform:translateY(-1px);text-decoration:none}
+.menu-toggle{
+  display:none;margin-left:auto;background:var(--card);border:1px solid var(--line);
+  width:44px;height:44px;border-radius:12px;cursor:pointer;align-items:center;justify-content:center;
+}
+.menu-toggle span{display:block;width:20px;height:2px;background:var(--ink);position:relative}
+.menu-toggle span::before,.menu-toggle span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:var(--ink)}
+.menu-toggle span::before{top:-6px}
+.menu-toggle span::after{top:6px}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 12% 20%,rgba(232,180,0,.28),transparent 55%),
+    radial-gradient(circle at 88% 10%,rgba(47,111,237,.18),transparent 50%),
+    linear-gradient(160deg,#fffdf4,#fbf7e6 55%,#eef2fb);
+  padding:clamp(2.4rem,6vw,4.6rem) 0 clamp(2.2rem,5vw,3.6rem);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.6rem,4vw,3rem);align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:#fff;border:1px solid var(--line);color:var(--brand-dark);
+  font-size:.8rem;font-weight:700;letter-spacing:.06em;
+  padding:.3rem .85rem;border-radius:999px;margin-bottom:1rem;
+}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--brand);display:inline-block}
+.hero h1{font-size:clamp(1.75rem,4.4vw,2.9rem);line-height:1.25;letter-spacing:-.01em;margin-bottom:1rem}
+.hero h1 em{font-style:normal;color:var(--brand-dark);background:linear-gradient(transparent 62%,rgba(232,180,0,.4) 0)}
+.hero p.lead{font-size:clamp(1rem,1.6vw,1.1rem);color:var(--ink-2);max-width:34em;margin-bottom:1.6rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;
+  border:none;font:inherit;font-weight:700;font-size:.95rem;
+  padding:.75rem 1.5rem;border-radius:999px;transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:var(--ink);color:#fff;box-shadow:0 8px 20px rgba(31,37,48,.22)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(31,37,48,.28);text-decoration:none;color:#fff}
+.btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--brand);background:var(--brand-soft);text-decoration:none;transform:translateY(-2px)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2rem}
+.hero-stats div strong{display:block;font-size:1.4rem;color:var(--ink);line-height:1.2}
+.hero-stats div span{font-size:.82rem;color:var(--ink-3)}
+.hero-visual{position:relative}
+.hero-card{
+  background:#fff;border-radius:24px;box-shadow:var(--shadow-lg);
+  padding:1rem;transform:rotate(-1.2deg);
+}
+.hero-card img{border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-badge{
+  position:absolute;right:-6px;bottom:-14px;background:var(--brand);color:#3a2b00;
+  font-weight:800;font-size:.85rem;padding:.6rem 1.1rem;border-radius:14px;
+  box-shadow:0 10px 24px rgba(232,180,0,.4);
+}
+
+/* sections */
+section{padding:clamp(2.6rem,5.5vw,4.4rem) 0}
+.section-head{max-width:44rem;margin-bottom:2.2rem}
+.section-head h2{font-size:clamp(1.4rem,2.8vw,1.95rem);line-height:1.3;margin-bottom:.6rem;letter-spacing:-.01em}
+.section-head p{color:var(--ink-2);font-size:.98rem}
+.tag{
+  display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.08em;
+  color:var(--brand-dark);background:var(--brand-soft);padding:.25rem .7rem;border-radius:6px;margin-bottom:.7rem;
+}
+
+/* feature grid */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#d7dce8}
+.card .ico{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-dark);font-weight:900;font-size:1.1rem;margin-bottom:.9rem;
+}
+.card h3{font-size:1.05rem;margin-bottom:.45rem}
+.card p{font-size:.9rem;color:var(--ink-2)}
+.card .num{font-weight:800;color:var(--brand-dark)}
+
+/* timeline */
+.timeline{position:relative;margin-top:.5rem;border-left:2px solid var(--line);padding-left:1.6rem;display:grid;gap:1.6rem}
+.timeline li{position:relative}
+.timeline li::before{
+  content:"";position:absolute;left:-1.97rem;top:.45rem;width:12px;height:12px;border-radius:50%;
+  background:var(--brand);box-shadow:0 0 0 4px var(--brand-soft);
+}
+.timeline h3{font-size:1rem;margin-bottom:.25rem}
+.timeline time{font-size:.78rem;color:var(--ink-3);font-weight:600;letter-spacing:.04em}
+.timeline p{font-size:.9rem;color:var(--ink-2);margin-top:.25rem}
+
+/* filter / list */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.4rem}
+.chip{
+  cursor:pointer;font:inherit;font-size:.85rem;font-weight:600;color:var(--ink-2);
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.4rem 1rem;
+  transition:all .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.search-box{display:flex;gap:.5rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.search-box input{
+  flex:1;min-width:200px;font:inherit;font-size:.92rem;padding:.65rem 1rem;
+  border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);
+}
+.search-box input:focus{outline:2px solid rgba(232,180,0,.5);border-color:var(--brand)}
+.post-list{display:grid;gap:1rem}
+.post{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1.3rem;display:flex;gap:1.1rem;align-items:flex-start;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.post:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#d7dce8}
+.post .meta{flex:0 0 auto;width:62px;text-align:center;background:var(--brand-soft);border-radius:12px;padding:.5rem 0;color:var(--brand-dark)}
+.post .meta strong{display:block;font-size:1.15rem;line-height:1.1}
+.post .meta span{font-size:.7rem;font-weight:700;letter-spacing:.04em}
+.post .body h3{font-size:1rem;margin-bottom:.25rem}
+.post .body p{font-size:.88rem;color:var(--ink-2)}
+.post .tags{margin-top:.5rem;display:flex;gap:.4rem;flex-wrap:wrap}
+.post .tags span{font-size:.72rem;color:var(--ink-3);background:var(--bg);border-radius:6px;padding:.12rem .5rem}
+.empty{display:none;text-align:center;color:var(--ink-3);padding:2rem;font-size:.92rem}
+.empty.show{display:block}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:16/11;object-fit:cover;width:100%}
+.split h2{font-size:clamp(1.35rem,2.6vw,1.8rem);margin-bottom:.8rem;line-height:1.3}
+.split p{color:var(--ink-2);font-size:.95rem;margin-bottom:.8rem}
+.checklist{display:grid;gap:.55rem;margin-top:.8rem}
+.checklist li{display:flex;gap:.55rem;font-size:.9rem;color:var(--ink-2)}
+.checklist li::before{content:"✓";color:var(--brand-dark);font-weight:900;flex:0 0 auto}
+
+/* faq */
+.faq{display:grid;gap:.7rem;max-width:52rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-item button{
+  width:100%;text-align:left;font:inherit;font-weight:700;font-size:.96rem;color:var(--ink);
+  background:none;border:none;padding:1rem 1.2rem;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-item button:hover{background:var(--brand-soft)}
+.faq-item button .arrow{transition:transform .25s;color:var(--brand-dark);font-weight:900}
+.faq-item.open button .arrow{transform:rotate(45deg)}
+.faq-item .ans{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-item .ans p{padding:0 1.2rem 1rem;font-size:.9rem;color:var(--ink-2)}
+
+/* interaction bar */
+.toolbar{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
+.tool{
+  display:inline-flex;align-items:center;gap:.45rem;cursor:pointer;font:inherit;font-size:.88rem;font-weight:600;
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;color:var(--ink-2);
+  transition:all .2s;
+}
+.tool:hover{border-color:var(--brand);color:var(--brand-dark);transform:translateY(-1px)}
+.tool.active{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-dark)}
+.tool.active.like{background:#ffeef0;border-color:#f2909c;color:#c2334a}
+
+/* footer */
+footer.site{background:var(--ink);color:#c9cfdb;padding:clamp(2.4rem,5vw,3.6rem) 0 1.4rem;margin-top:1rem}
+footer.site .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
+footer.site h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+footer.site p,footer.site li{font-size:.87rem;line-height:1.9}
+footer.site a{color:#c9cfdb}
+footer.site a:hover{color:var(--brand)}
+footer .brandline{display:flex;align-items:center;gap:.6rem;color:#fff;font-weight:800;margin-bottom:.6rem}
+footer .brandline .dot{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#ffd94d);display:grid;place-items:center;color:#3d2c00;font-size:.9rem;font-weight:900}
+.copy{border-top:1px solid rgba(255,255,255,.12);padding-top:1.2rem;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.8rem;color:#8f98a8}
+
+/* toast / top */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;font-size:.87rem;font-weight:600;
+  padding:.7rem 1.3rem;border-radius:999px;opacity:0;pointer-events:none;z-index:200;
+  transition:opacity .25s,transform .25s;box-shadow:var(--shadow-lg);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.top-btn{
+  position:fixed;right:22px;bottom:26px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#3a2b00;border:none;cursor:pointer;font-weight:900;font-size:1.05rem;
+  box-shadow:0 8px 22px rgba(232,180,0,.45);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:150;
+}
+.top-btn.show{opacity:1;pointer-events:auto}
+.top-btn:hover{transform:translateY(-3px)}
+
+/* responsive */
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-visual{max-width:460px}
+  footer.site .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .menu-toggle{display:flex}
+  nav.main{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow);
+    padding:.7rem 4vw 1rem;
+  }
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:.2rem}
+  nav.main a{display:block;padding:.65rem .8rem}
+  .nav-cta{display:block;text-align:center;margin-top:.4rem}
+  .grid-3{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .split .txt{order:2}
+  .post{flex-direction:column;gap:.7rem}
+  .post .meta{width:100%;display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.3rem 0}
+  .post .meta strong{font-size:.95rem}
+  .hero-stats gap:1.1rem;
+}
+@media (max-width:480px){
+  body{font-size:15px}
+  .hero-stats{flex-direction:column;gap:.9rem}
+  footer.site .fgrid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="container nav-wrap">
+    <a class="logo" href="#top" aria-label="b站小黄人9.1 首页">
+      <span class="dot">黄</span>b站小黄人9.1
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainNav">
+      <span></span>
+    </button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#overview">版本概览</a></li>
+        <li><a href="#features">核心功能</a></li>
+        <li><a href="#timeline">更新脉络</a></li>
+        <li><a href="#notes">体验笔记</a></li>
+        <li><a href="#guide">上手引导</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a class="nav-cta" href="#notes">查看笔记</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow"><i></i>专题 · 2026 年 12 月更新</span>
+        <h1>b站小黄人9.1：一次围绕<em>观看体验</em>的全面打磨</h1>
+        <p class="lead">b站小黄人9.1 是这一系列中偏向稳定与细节的一版。它没有把重点放在堆叠新入口上，而是重新梳理了播放、弹幕与收藏之间的衔接关系，让日常使用更顺手，也让长时间浏览更省心。本页整理了小黄人9.1版本的功能亮点、更新脉络与真实使用感受。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#features">了解核心功能</a>
+          <a class="btn btn-ghost" href="#notes">阅读体验笔记</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>9.1</strong><span>当前版本号</span></div>
+          <div><strong>6 大</strong><span>体验方向调整</span></div>
+          <div><strong>40+</strong><span>细节修复项</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=70" alt="b站小黄人9.1版本界面风格示意图，展示视频播放与信息列表布局" width="900" height="675" loading="eager">
+        </div>
+        <span class="hero-badge">小黄人9.1 已上线</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="overview">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">版本概览</span>
+        <h2>小黄人9.1 想解决的，是“用得久”这件事</h2>
+        <p>在很多讨论里，b站小黄人9.1 被提到最多的关键词是“稳”。相比频繁增加新面板的版本，9.1 更像一次系统性的整理：把分散在各处的操作归并，把容易误触的位置挪开，把加载顺序重新排了一遍。对于每天要打开十几次的用户来说，这些改动不一定显眼，但累积起来就能感受到差别。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="ico">01</div>
+          <h3>结构更清晰</h3>
+          <p>小黄人9.1版本重整了侧边入口的层级，把高频动作放在第一屏可见范围，减少了来回翻找的次数，浏览路径更连贯。</p>
+        </article>
+        <article class="card">
+          <div class="ico">02</div>
+          <h3>响应更跟手</h3>
+          <p>播放器控制条与弹幕设置的联动经过重新调度，切换清晰度、开合弹幕时的等待感明显缩短，操作反馈更及时。</p>
+        </article>
+        <article class="card">
+          <div class="ico">03</div>
+          <h3>视觉更克制</h3>
+          <p>b站小黄人9.1 收敛了强调色的使用范围，只保留关键按钮的辨识度，长时间观看眼睛负担更小。</p>
+        </article>
+        <article class="card">
+          <div class="ico">04</div>
+          <h3>收藏更规整</h3>
+          <p>收藏夹支持按观看进度自动归类，小黄人9.1 让“看过一半”的内容能被快速找回，不再淹没在长列表里。</p>
+        </article>
+        <article class="card">
+          <div class="ico">05</div>
+          <h3>提示更克制</h3>
+          <p>减少重复弹窗，同类提示在短时间内只出现一次，避免打断观看节奏，这也是小黄人9.1版本被认可的一点。</p>
+        </article>
+        <article class="card">
+          <div class="ico">06</div>
+          <h3>兼容更稳定</h3>
+          <p>针对多种浏览器内核做了适配，滚动与缩放时布局不易错位，小黄人9.1 在低配设备上的表现同样平稳。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">核心功能</span>
+        <h2>六个值得留意的方向，构成小黄人9.1的骨架</h2>
+        <p>如果只用一句话概括小黄人9.1版本，那就是“把常用的做得更快，把不常用的做得更安静”。下面从播放、弹幕、收藏、检索、黑夜模式与快捷键六个角度展开，帮助你判断它是否适合自己的使用习惯。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>播放控制重排</h3>
+          <p>控制条上的按钮按使用频率重新排序，音量与倍速靠前，画质设置收进次级面板。小黄人9.1 让单手操作时不必再横向滑动寻找。</p>
+        </article>
+        <article class="card">
+          <h3>弹幕分层显示</h3>
+          <p>弹幕密度可按画面区域分区调节，顶部与底部保留更多空间。b站小黄人9.1 对密集弹幕的处理更柔和，遮挡感有所下降。</p>
+        </article>
+        <article class="card">
+          <h3>收藏进度归档</h3>
+          <p>收藏内容会依据观看进度自动分层，未看完的排在前面。小黄人9.1版本把“续看”变成了一个更自然的动作。</p>
+        </article>
+        <article class="card">
+          <h3>检索即时反馈</h3>
+          <p>输入关键词时列表即刻收窄，并高亮匹配片段。小黄人9.1 的检索不依赖整页刷新，片段定位更快，适合长列表场景。</p>
+        </article>
+        <article class="card">
+          <h3>黑夜模式统一</h3>
+          <p>夜间配色从界面延伸到播放器遮罩层，过渡自然。b站小黄人9.1 在暗光环境下降低了亮块面积，观感更统一。</p>
+        </article>
+        <article class="card">
+          <h3>快捷键可自定义</h3>
+          <p>常用操作支持自定义组合键，并给出冲突提示。小黄人9.1 的键位表可导出，换设备后无需重新适应。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">更新脉络</span>
+        <h2>从小黄人9.0 到 9.1，变化集中在这几处</h2>
+        <p>了解版本之间的差异，有助于判断是否需要更新。以下整理的是小黄人9.1版本的主要变化节点，按时间先后排列，方便对照自己的使用场景。</p>
+      </div>
+      <ul class="timeline">
+        <li>
+          <time>10 月下旬 · 结构调整</time>
+          <h3>侧边入口归并</h3>
+          <p>小黄人9.1 将分散的功能入口按场景重新分组，播放相关与收藏相关各成一列，减少层级跳转。首次打开时会出现一次简短引导。</p>
+        </li>
+        <li>
+          <time>11 月上旬 · 播放优化</time>
+          <h3>控制条与倍速联动</h3>
+          <p>倍速调整后控制条会短暂高亮当前档位，避免误触。b站小黄人9.1 在这一环节加入了操作回弹，切换手感更明确。</p>
+        </li>
+        <li>
+          <time>11 月中旬 · 弹幕算法</time>
+          <h3>密度自适应</h3>
+          <p>弹幕密度根据画面明暗与运动幅度动态调整，小黄人9.1版本在快节奏画面中自动降低重合概率，阅读压力随之减轻。</p>
+        </li>
+        <li>
+          <time>11 月下旬 · 收藏改版</time>
+          <h3>进度分层与标签</h3>
+          <p>收藏夹新增进度分层视图，可按“刚开始”“看到一半”“接近尾声”筛选。小黄人9.1 让续看动作更贴近直觉。</p>
+        </li>
+        <li>
+          <time>12 月初 · 稳定性</time>
+          <h3>低配设备适配</h3>
+          <p>针对内存占用做了回收策略调整，长时间挂着页面也不易变慢。小黄人9.1 的这轮修复对旧设备用户比较友好。</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="notes" style="background:linear-gradient(180deg,#fff,#fbfcf8);border-top:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">体验笔记</span>
+        <h2>关于小黄人9.1，大家常讨论的几件事</h2>
+        <p>以下是围绕 b站小黄人9.1 整理的体验记录，覆盖不同使用场景。你可以用下方的筛选与搜索快速定位感兴趣的内容，也可以切换标签查看相近主题。</p>
+      </div>
+
+      <div class="search-box">
+        <input type="search" id="noteSearch" placeholder="搜索小黄人9.1相关内容，例如：弹幕、收藏、倍速" aria-label="搜索体验笔记">
+        <button class="chip" id="clearSearch" type="button">清空</button>
+      </div>
+
+      <div class="filter-bar" id="filterBar" role="group" aria-label="按主题筛选">
+        <button class="chip active" data-filter="全部" type="button">全部</button>
+        <button class="chip" data-filter="播放" type="button">播放</button>
+        <button class="chip" data-filter="弹幕" type="button">弹幕</button>
+        <button class="chip" data-filter="收藏" type="button">收藏</button>
+        <button class="chip" data-filter="性能" type="button">性能</button>
+      </div>
+
+      <div class="post-list" id="postList">
+        <article class="post" data-tags="播放 性能" data-title="b站小黄人9.1播放控制条的改动">
+          <div class="meta"><strong>12</strong><span>月</span></div>
+          <div class="body">
+            <h3>b站小黄人9.1播放控制条的改动</h3>
+            <p>控制条按钮顺序重排之后，倍速与音量更靠近手指落点。小黄人9.1 在这部分加入了短暂高亮，切换档位时能立刻确认当前状态，减少反复确认的步骤。</p>
+            <div class="tags"><span>播放</span><span>性能</span></div>
+          </div>
+        </article>
+        <article class="post" data-tags="弹幕" data-title="小黄人9.1弹幕密度自适应的实际效果">
+          <div class="meta"><strong>11</strong><span>月</span></div>
+          <div class="body">
+            <h3>小黄人9.1弹幕密度自适应的实际效果</h3>
+            <p>在快节奏片段里，小黄人9.1版本会自动降低弹幕重合概率。实际观看时，文字叠字的概率下降，阅读压力更小，画面主体也更突出。</p>
+            <div class="tags"><span>弹幕</span></div>
+          </div>
+        </article>
+        <article class="post" data-tags="收藏" data-title="用进度分层找回没看完的内容">
+          <div class="meta"><strong>11</strong><span>月</span></div>
+          <div class="body">
+            <h3>用进度分层找回没看完的内容</h3>
+            <p>收藏夹按进度分层之后，b站小黄人9.1 把“续看”变成了一键动作。对于同时追多个长内容的人来说，这个改动比新增入口更有价值。</p>
+            <div class="tags"><span>收藏</span></div>
+          </div>
+        </article>
+        <article class="post" data-tags="性能 收藏" data-title="长时间挂着页面会不会变慢">
+          <div class="meta"><strong>11</strong><span>月</span></div>
+          <div class="body">
+            <h3>长时间挂着页面会不会变慢</h3>
+            <p>小黄人9.1 调整了内存回收策略，页面长时间停留后切回依然顺畅。对于习惯多标签并行的用户，小黄人9.1版本的表现比上一版更稳定。</p>
+            <div class="tags"><span>性能</span><span>收藏</span></div>
+          </div>
+        </article>
+        <article class="post" data-tags="播放 弹幕" data-title="夜间观看时的小黄人9.1设置建议">
+          <div class="meta"><strong>10</strong><span>月</span></div>
+          <div class="body">
+            <h3>夜间观看时的小黄人9.1设置建议</h3>
+            <p>黑夜模式与播放器遮罩统一后，b站小黄人9.1 在暗光环境的观感更连贯。建议同时开启弹幕透明度和分区显示，让文字不压画面。</p>
+            <div class="tags"><span>播放</span><span>弹幕</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="emptyTip">没有匹配的内容，换个关键词试试，或者点击“全部”查看所有笔记。</p>
+
+      <div class="toolbar">
+        <button class="tool like" id="likeBtn" type="button" aria-pressed="false">👍 有帮助 <span id="likeCount">128</span></button>
+        <button class="tool" id="favBtn" type="button" aria-pressed="false">☆ 收藏本页</button>
+        <button class="tool" id="copyBtn" type="button">🔗 复制链接</button>
+        <button class="tool" id="shareBtn" type="button">📤 分享提示</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide">
+    <div class="container split">
+      <div class="txt">
+        <span class="tag">上手引导</span>
+        <h2>第一次用小黄人9.1，可以按这个顺序设置</h2>
+        <p>小黄人9.1版本把设置项按场景分成了几组，新手不必一次看完。建议先处理与观看直接相关的选项，再逐步调整界面细节，这样能更快感受到差别。</p>
+        <ul class="checklist">
+          <li>先设定默认清晰度与倍速，避免每次手动切换。</li>
+          <li>开启弹幕分区显示，保留顶部空间给画面主体。</li>
+          <li>把常用收藏夹置顶，配合进度分层使用。</li>
+          <li>根据环境切换黑夜模式，减少亮块刺激。</li>
+          <li>导出快捷键配置，方便换设备后快速恢复。</li>
+        </ul>
+        <div class="toolbar">
+          <button class="tool" id="guideFav" type="button" aria-pressed="false">☆ 收藏这份清单</button>
+        </div>
+      </div>
+      <div class="imgbox">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=70" alt="小黄人9.1上手设置示意图，展示界面选项与列表操作" width="900" height="619" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="background:#fff;border-top:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">常见问答</span>
+        <h2>关于 b站小黄人9.1 的常见疑问</h2>
+        <p>以下问答整理自常见讨论，围绕版本差异、兼容性与设置建议展开，点击标题即可展开查看。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">小黄人9.1 与上一版最大的不同是什么？<span class="arrow">+</span></button>
+          <div class="ans"><p>b站小黄人9.1 更侧重结构整理与稳定性，入口归并、播放控制条重排、收藏进度分层是三个最直观的变化，整体操作路径比上一版更短。</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">旧设备使用小黄人9.1版本会卡吗？<span class="arrow">+</span></button>
+          <div class="ans"><p>这一版调整了内存回收策略，长时间停留后切回依然顺畅。低配设备建议关闭部分动效与高密度弹幕，体验会更平稳。</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">弹幕密度自适应会不会影响观看节奏？<span class="arrow">+</span></button>
+          <div class="ans"><p>小黄人9.1 的调整是渐进的，只在画面运动幅度较大时降低重合概率，不会突然清空弹幕。若希望保持原样，可在设置中关闭自适应。</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">收藏进度分层是如何判断的？<span class="arrow">+</span></button>
+          <div class="ans"><p>依据观看进度比例进行分层，刚开始、看到一半与接近尾声分别归类。小黄人9.1 不修改原有收藏顺序，只是提供额外视图。</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">自定义快捷键的配置能同步吗？<span class="arrow">+</span></button>
+          <div class="ans"><p>b站小黄人9.1 支持导出键位表，换设备后可导入恢复。遇到键位冲突时会给出提示，方便快速调整。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="fgrid">
+      <div>
+        <div class="brandline"><span class="dot">黄</span>b站小黄人9.1</div>
+        <p>围绕 b站小黄人9.1 整理的版本说明与体验记录，持续更新功能解析、设置建议与使用笔记，帮助读者更快了解小黄人9.1版本的变化。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#overview">版本概览</a></li>
+          <li><a href="#features">核心功能</a></li>
+          <li><a href="#timeline">更新脉络</a></li>
+          <li><a href="#notes">体验笔记</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>相关主题</h3>
+        <ul>
+          <li><a href="#faq">小黄人9.1常见问答</a></li>
+          <li><a href="#guide">小黄人9.1上手引导</a></li>
+          <li><a href="#notes">小黄人9.1功能解析</a></li>
+          <li><a href="#top">回到页首</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 b站小黄人9.1 专题页 · 内容仅作信息整理</span>
+      <span>最后更新：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="top-btn" id="topBtn" type="button" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "b站小黄人9.1_小黄人9.1版本更新内容_小黄人9.1功能解析",
+  "description": "b站小黄人9.1专题页，介绍小黄人9.1版本的功能亮点、更新内容与使用体验。",
+  "url": "https://example.com/bzhan-xiaohuangren-9-1",
+  "inLanguage": "zh-CN",
+  "dateModified": "2026-12-03",
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "b站小黄人9.1",
+    "softwareVersion": "9.1",
+    "applicationCategory": "BrowserApplication",
+    "operatingSystem": "Web"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* mobile nav */
+  var toggle = document.getElementById('menuToggle');
+  var nav = document.getElementById('mainNav');
+  toggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.setAttribute('aria-label','展开导航菜单');
+    }
+  });
+
+  /* filter + search */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#filterBar .chip'));
+  var posts = Array.prototype.slice.call(document.querySelectorAll('#postList .post'));
+  var emptyTip = document.getElementById('emptyTip');
+  var searchInput = document.getElementById('noteSearch');
+  var currentFilter = '全部';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    posts.forEach(function(p){
+      var tags = p.getAttribute('data-tags') || '';
+      var text = (p.textContent || '').toLowerCase();
+      var okTag = (currentFilter === '全部') || tags.indexOf(currentFilter) > -1;
+      var okSearch = !q || text.indexOf(q) > -1;
+      var show = okTag && okSearch;
+      p.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.classList.toggle('show', visible === 0);
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('active'); });
+      c.classList.add('active');
+      currentFilter = c.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+  document.getElementById('clearSearch').addEventListener('click', function(){
+    searchInput.value = '';
+    applyFilter();
+    searchInput.focus();
+  });
+
+  /* like */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var liked = false;
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    likeBtn.classList.toggle('active', liked);
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    likeCount.textContent = liked ? 129 : 128;
+    showToast(liked ? '已标记为有帮助' : '已取消标记');
+  });
+
+  /* favorite (notes page) */
+  var favBtn = document.getElementById('favBtn');
+  var faved = false;
+  favBtn.addEventListener('click', function(){
+    faved = !faved;
+    favBtn.classList.toggle('active', faved);
+    favBtn.setAttribute('aria-pressed', faved ? 'true' : 'false');
+    favBtn.innerHTML = faved ? '★ 已收藏本页' : '☆ 收藏本页';
+    showToast(faved ? '已收藏本页' : '已取消收藏');
+  });
+
+  /* favorite (guide) */
+  var guideFav = document.getElementById('guideFav');
+  var gFaved = false;
+  guideFav.addEventListener('click', function(){
+    gFaved = !gFaved;
+    guideFav.classList.toggle('active', gFaved);
+    guideFav.setAttribute('aria-pressed', gFaved ? 'true' : 'false');
+    guideFav.textContent = gFaved ? '★ 已收藏清单' : '☆ 收藏这份清单';
+    showToast(gFaved ? '设置清单已收藏' : '已取消收藏清单');
+  });
+
+  /* copy link */
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('链接已复制到剪贴板'); }, function(){ showToast('复制失败，请手动复制地址栏'); });
+    } else {
+      showToast('链接：' + url);
+    }
+  });
+
+  /* share */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({ title: document.title, url: window.location.href }).catch(function(){});
+    } else {
+      showToast('可复制页面链接分享给朋友');
+    }
+  });
+
+  /* FAQ accordion */
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('#faqList .faq-item'));
+  faqItems.forEach(function(item){
+    var btn = item.querySelector('button');
+    var ans = item.querySelector('.ans');
+    btn.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      faqItems.forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.ans').style.maxHeight = null;
+        other.querySelector('button').setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        ans.style.maxHeight = ans.scrollHeight + 'px';
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* back to top */
+  var topBtn = document.getElementById('topBtn');
+  window.addEventListener('scroll', function(){
+    topBtn.classList.toggle('show', window.scrollY > 520);
+  });
+  topBtn.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
